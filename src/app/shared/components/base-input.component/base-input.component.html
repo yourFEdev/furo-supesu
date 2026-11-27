@@ -1,0 +1,41 @@
+
+<label class="flex w-full flex-col gap-1.5">
+  @if (label()) {
+    <span class="text-sm font-medium text-app-text">
+      {{ label() }}
+
+      @if (required()) {
+        <span class="text-danger">*</span>
+      }
+    </span>
+  }
+
+  <input
+    [type]="type()"
+    [value]="value()"
+    [placeholder]="placeholder()"
+    [autocomplete]="autocomplete()"
+    [required]="required()"
+    [readOnly]="readonly()"
+    [disabled]="isDisabled()"
+    [attr.aria-invalid]="invalid()"
+    (input)="handleInput($event)"
+    (blur)="handleBlur()"
+    class="h-10 w-full rounded-lg border bg-app-surface px-3 text-sm text-app-text outline-none transition
+      placeholder:text-app-muted
+      focus:border-primary focus:ring-2 focus:ring-primary/20
+      disabled:cursor-not-allowed disabled:bg-app-bg disabled:text-app-muted"
+    [class.border-danger]="invalid()"
+    [class.border-app-border]="!invalid()"
+  />
+
+  @if (invalid() && errorMessage()) {
+    <span class="text-xs text-danger">
+      {{ errorMessage() }}
+    </span>
+  } @else if (hint()) {
+    <span class="text-xs text-app-muted">
+      {{ hint() }}
+    </span>
+  }
+</label>

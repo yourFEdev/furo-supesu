@@ -1,0 +1,261 @@
+
+<div class="mx-auto max-w-3xl space-y-6">
+  <!-- Header -->
+  <div>
+    <a
+      routerLink="/tasks"
+      class="text-sm font-medium text-app-muted hover:text-primary"
+    >
+      ← Back to Tasks
+    </a>
+
+    <h1 class="mt-3 text-2xl font-bold text-app-text">
+      {{ isEditMode() ? 'Edit Task' : 'Create Task' }}
+    </h1>
+
+    <p class="mt-1 text-sm text-app-muted">
+      {{
+        isEditMode()
+          ? 'Update your task information.'
+          : 'Create a task and assign it to a project.'
+      }}
+    </p>
+  </div>
+
+  <!-- Loading Task Detail -->
+  @if (isLoading()) {
+    <div class="animate-pulse space-y-5 rounded-xl border border-app-border bg-app-surface p-6">
+      <div class="h-4 w-24 rounded bg-app-border"></div>
+      <div class="h-11 rounded-lg bg-app-border"></div>
+      <div class="h-28 rounded-lg bg-app-border"></div>
+      <div class="h-11 rounded-lg bg-app-border"></div>
+    </div>
+  } @else {
+    <form
+      [formGroup]="taskForm"
+      (ngSubmit)="onSubmit()"
+      class="space-y-6 rounded-xl border border-app-border bg-app-surface p-6"
+    >
+      <!-- Error Message -->
+      @if (errorMessage()) {
+        <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <p>{{ errorMessage() }}</p>
+
+          <!-- Retry Task Detail -->
+          @if (loadFailed() && taskId()) {
+            <button
+              type="button"
+              (click)="loadTask(taskId()!)"
+              class="mt-2 font-semibold underline"
+            >
+              Retry loading task
+            </button>
+          }
+
+          <!-- Retry Projects -->
+          @if (projectsLoadFailed()) {
+            <button
+              type="button"
+              (click)="loadProjects()"
+              class="mt-2 font-semibold underline"
+            >
+              Retry loading projects
+            </button>
+          }
+        </div>
+      }
+
+      <!-- Title -->
+      <div>
+        <label for="title" class="mb-2 block text-sm font-medium text-app-text">
+          Task Title <span class="text-red-500">*</span>
+        </label>
+
+        <input
+          id="title"
+          type="text"
+          formControlName="title"
+          placeholder="e.g. Design homepage hero"
+          maxlength="150"
+          class="w-full rounded-lg border border-app-border bg-app-surface px-3 py-2.5 text-sm text-app-text outline-none focus:border-primary"
+          [class.border-red-500]="titleControl.invalid && titleControl.touched"
+        />
+
+        @if (titleControl.touched && titleControl.hasError('required')) {
+          <p class="mt-1 text-xs text-red-600">
+            Task title is required.
+          </p>
+        }
+
+        @if (titleControl.touched && titleControl.hasError('maxlength')) {
+          <p class="mt-1 text-xs text-red-600">
+            Title cannot exceed 150 characters.
+          </p>
+        }
+      </div>
+
+      <!-- Description -->
+      <div>
+        <label
+          for="description"
+          class="mb-2 block text-sm font-medium text-app-text"
+        >
+          Description
+        </label>
+
+        <textarea
+          id="description"
+          formControlName="description"
+          rows="4"
+          maxlength="500"
+          placeholder="Describe this task..."
+          class="w-full resize-y rounded-lg border border-app-border bg-app-surface px-3 py-2.5 text-sm text-app-text outline-none focus:border-primary"
+        ></textarea>
+
+        <div class="mt-1 text-right text-xs text-app-muted">
+          {{ descriptionControl.value.length }}/500
+        </div>
+
+        @if (descriptionControl.touched && descriptionControl.hasError('maxlength')) {
+          <p class="mt-1 text-xs text-red-600">
+            Description cannot exceed 500 characters.
+          </p>
+        }
+      </div>
+
+      <!-- Project -->
+      <div>
+        <label
+          for="projectId"
+          class="mb-2 block text-sm font-medium text-app-text"
+        >
+          Project <span class="text-red-500">*</span>
+        </label>
+
+        <select
+          id="projectId"
+          formControlName="projectId"
+          class="w-full rounded-lg border border-app-border bg-app-surface px-3 py-2.5 text-sm text-app-text outline-none focus:border-primary"
+          [class.border-red-500]="taskForm.controls.projectId.invalid && taskForm.controls.projectId.touched"
+        >
+          <option value="">Select a project</option>
+
+          @for (project of projects(); track project.id) {
+            <option [value]="project.id">
+              {{ project.name }}
+            </option>
+          }
+        </select>
+
+        @if (isLoadingProjects()) {
+          <p class="mt-1 text-xs text-app-muted">
+            Loading projects...
+          </p>
+        }
+
+        @if (projects().length === 0 && !isLoadingProjects() && !projectsLoadFailed()) {
+          <p class="mt-1 text-xs text-amber-600">
+            No projects available. Create a project first.
+          </p>
+        }
+
+        @if (taskForm.controls.projectId.touched && taskForm.controls.projectId.hasError('required')) {
+          <p class="mt-1 text-xs text-red-600">
+            Please select a project.
+          </p>
+        }
+      </div>
+
+      <!-- Status and Priority -->
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label
+            for="status"
+            class="mb-2 block text-sm font-medium text-app-text"
+          >
+            Status
+          </label>
+
+          <select
+            id="status"
+            formControlName="status"
+            class="w-full rounded-lg border border-app-border bg-app-surface px-3 py-2.5 text-sm text-app-text outline-none focus:border-primary"
+          >
+            <option value="todo">To Do</option>
+          </select>
+        </div>
+
+        <div>
+          <label
+            for="priority"
+            class="mb-2 block text-sm font-medium text-app-text"
+          >
+            Priority
+          </label>
+
+          <select
+            id="priority"
+            formControlName="priority"
+            class="w-full rounded-lg border border-app-border bg-app-surface px-3 py-2.5 text-sm text-app-text outline-none focus:border-primary"
+          >
+            <option value="medium">Medium</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Due Date -->
+      <div>
+        <label
+          for="dueDate"
+          class="mb-2 block text-sm font-medium text-app-text"
+        >
+          Due Date <span class="text-red-500">*</span>
+        </label>
+
+        <input
+          id="dueDate"
+          type="date"
+          formControlName="dueDate"
+          class="w-full rounded-lg border border-app-border bg-app-surface px-3 py-2.5 text-sm text-app-text outline-none focus:border-primary"
+          [class.border-red-500]="taskForm.controls.dueDate.invalid && taskForm.controls.dueDate.touched"
+        />
+
+        @if (taskForm.controls.dueDate.touched && taskForm.controls.dueDate.hasError('required')) {
+          <p class="mt-1 text-xs text-red-600">
+            Due date is required.
+          </p>
+        }
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-col-reverse gap-3 border-t border-app-border pt-5 sm:flex-row sm:justify-end">
+        <a
+          routerLink="/tasks"
+          class="inline-flex items-center justify-center rounded-lg border border-app-border px-4 py-2.5 text-sm font-semibold text-app-text hover:bg-app-bg"
+        >
+          Cancel
+        </a>
+
+        <button
+          type="submit"
+          [disabled]="
+            isSubmitting() ||
+            isLoading() ||
+            isLoadingProjects() ||
+            loadFailed() ||
+            projectsLoadFailed() ||
+            projects().length === 0
+          "
+          class="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          @if (isSubmitting()) {
+            <span class="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white"></span>
+            Saving...
+          } @else {
+            {{ isEditMode() ? 'Save Changes' : 'Create Task' }}
+          }
+        </button>
+      </div>
+    </form>
+  }
+</div>

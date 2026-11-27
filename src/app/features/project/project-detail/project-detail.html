@@ -1,0 +1,188 @@
+
+<div class="space-y-5">
+  <!-- Loading -->
+  @if (isLoading()) {
+    <div class="animate-pulse space-y-5">
+      <div class="h-4 w-48 rounded bg-app-border"></div>
+      <div class="h-9 w-64 rounded bg-app-border"></div>
+      <div class="h-10 w-full rounded bg-app-border"></div>
+      <div class="h-10 w-full rounded bg-app-border"></div>
+    </div>
+  }
+
+  <!-- Error -->
+  @else if (errorMessage()) {
+    <div class="rounded-xl border border-red-200 bg-red-50 p-5">
+      <p class="font-medium text-red-700">
+        {{ errorMessage() }}
+      </p>
+
+      <button
+        type="button"
+        (click)="retryProject()"
+        class="mt-3 text-sm font-semibold text-red-700 hover:underline"
+      >
+        Try again
+      </button>
+    </div>
+  }
+
+  <!-- Project Detail -->
+  @else if (project(); as currentProject) {
+    <!-- Breadcrumb -->
+    <div class="flex items-center gap-1.5 text-sm">
+      <a
+        routerLink="/projects"
+        class="font-medium text-app-muted transition hover:text-primary"
+      >
+        Projects
+      </a>
+
+      <span class="text-app-muted">/</span>
+
+      <span class="font-semibold text-app-text">
+        {{ currentProject.name }}
+      </span>
+    </div>
+
+    <!-- Project Header -->
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <h1 class="text-2xl font-bold tracking-tight text-app-text sm:text-3xl">
+        {{ currentProject.name }}
+      </h1>
+
+      <div class="flex items-center gap-4">
+        <!-- Member Avatars -->
+        <div class="flex items-center -space-x-2">
+          @for (member of memberAvatars; track member; let i = $index) {
+            <div
+              class="flex size-8 items-center justify-center rounded-full border-2 border-app-surface text-xs font-semibold"
+              [class.bg-indigo-100]="i === 0"
+              [class.text-indigo-700]="i === 0"
+              [class.bg-pink-100]="i === 1"
+              [class.text-pink-700]="i === 1"
+              [class.bg-green-100]="i === 2"
+              [class.text-green-700]="i === 2"
+            >
+              {{ member }}
+            </div>
+          }
+        </div>
+
+        <!-- Invite -->
+        <button
+          type="button"
+          (click)="openInviteDialog()"
+          class="inline-flex items-center justify-center rounded-xl border border-app-border bg-app-surface px-5 py-2.5 text-sm font-semibold text-app-text transition hover:border-primary hover:text-primary"
+        >
+          Invite
+        </button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="border-b border-app-border">
+      <nav
+        class="-mb-px flex gap-7 overflow-x-auto"
+        aria-label="Project navigation"
+      >
+        <a
+          [routerLink]="['/projects', currentProject.id, 'board']"
+          routerLinkActive="border-primary text-primary"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="shrink-0 border-b-2 border-transparent px-1 pb-3 text-sm font-semibold text-app-muted transition hover:text-app-text"
+        >
+          Board
+        </a>
+
+        <a
+          [routerLink]="['/projects', currentProject.id, 'members']"
+          routerLinkActive="border-primary text-primary"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="shrink-0 border-b-2 border-transparent px-1 pb-3 text-sm font-semibold text-app-muted transition hover:text-app-text"
+        >
+          Members
+        </a>
+
+        <a
+          [routerLink]="['/projects', currentProject.id, 'settings']"
+          routerLinkActive="border-primary text-primary"
+          [routerLinkActiveOptions]="{ exact: true }"
+          class="shrink-0 border-b-2 border-transparent px-1 pb-3 text-sm font-semibold text-app-muted transition hover:text-app-text"
+        >
+          Settings
+        </a>
+      </nav>
+    </div>
+
+    <!-- Task Filters -->
+    <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <!-- Search -->
+      <div class="relative min-w-0 flex-1 sm:max-w-[300px]">
+        <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-app-muted">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </span>
+
+        <input
+          type="text"
+          placeholder="Search tasks"
+          [value]="searchQuery()"
+          (input)="onSearchChange($any($event.target).value)"
+          class="w-full rounded-full border border-app-border bg-app-surface py-2.5 pl-10 pr-4 text-sm text-app-text outline-none transition placeholder:text-app-muted focus:border-primary focus:ring-2 focus:ring-primary/10"
+        />
+      </div>
+
+      <!-- Assignee -->
+      <select
+        [value]="selectedAssignee()"
+        (change)="onAssigneeChange($any($event.target).value)"
+        class="rounded-full border border-app-border bg-app-surface px-4 py-2.5 text-sm text-app-text outline-none transition focus:border-primary"
+      >
+        <option value="all">Assignee: All</option>
+      </select>
+
+      <!-- Priority -->
+      <select
+        [value]="selectedPriority()"
+        (change)="onPriorityChange($any($event.target).value)"
+        class="rounded-full border border-app-border bg-app-surface px-4 py-2.5 text-sm text-app-text outline-none transition focus:border-primary"
+      >
+        <option value="all">Priority: All</option>
+        <option value="low">Priority: Low</option>
+        <option value="medium">Priority: Medium</option>
+        <option value="high">Priority: High</option>
+      </select>
+
+      <!-- Due Date -->
+      <select
+        [value]="selectedDueDate()"
+        (change)="onDueDateChange($any($event.target).value)"
+        class="rounded-full border border-app-border bg-app-surface px-4 py-2.5 text-sm text-app-text outline-none transition focus:border-primary"
+      >
+        <option value="any">Due: Any</option>
+        <option value="overdue">Due: Overdue</option>
+        <option value="today">Due: Today</option>
+        <option value="tomorrow">Due: Tomorrow</option>
+        <option value="upcoming">Due: Upcoming</option>
+      </select>
+    </div>
+
+    <!-- Active Tab -->
+    <section class="min-w-0">
+      <router-outlet />
+    </section>
+  }
+</div>

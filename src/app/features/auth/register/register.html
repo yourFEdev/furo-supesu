@@ -1,0 +1,136 @@
+<div class="w-full">
+  <!-- Heading -->
+  <div class="text-center mb-8">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900">
+      Create an account
+    </h1>
+
+    <p class="text-sm text-slate-500 mt-2">
+      Start managing your projects with Flowspace
+    </p>
+  </div>
+
+  <!-- Register Card -->
+  <div
+    class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm"
+  >
+    @if (errorMessage()) {
+      <div
+        class="mb-5 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-3.5 text-sm text-red-700"
+        role="alert"
+      >
+        <svg
+          class="mt-0.5 h-5 w-5 shrink-0"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm0-11a1 1 0 0 1 1 1v3a1 1 0 1 1-2 0V8a1 1 0 0 1 1-1Zm0 7a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"
+            clip-rule="evenodd"
+          />
+        </svg>
+
+        <p>{{ errorMessage() }}</p>
+      </div>
+    }
+    <form
+      [formGroup]="registerForm"
+      (ngSubmit)="onSubmit()"
+      class="space-y-5"
+    >
+      <!-- Name -->
+      <app-base-input
+        label="Full name"
+        type="text"
+        placeholder="John Doe"
+        autocomplete="name"
+        formControlName="name"
+        [invalid]="nameControl.invalid && nameControl.touched"
+        [errorMessage]="
+          nameControl.hasError('required')
+            ? 'Name is required'
+            : nameControl.hasError('minlength')
+              ? 'Name must be at least 3 characters'
+              : ''
+        "
+      />
+
+      <!-- Email -->
+      <app-base-input
+        label="Email address"
+        type="email"
+        placeholder="name@example.com"
+        autocomplete="email"
+        formControlName="email"
+        [invalid]="emailControl.invalid && emailControl.touched"
+        [errorMessage]="
+          emailControl.hasError('required')
+            ? 'Email is required'
+            : emailControl.hasError('email')
+              ? 'Please enter a valid email address'
+              : ''
+        "
+      />
+
+      <!-- Password -->
+      <app-base-input
+        label="Password"
+        [type]="showPassword() ? 'text' : 'password'"
+        placeholder="Create a password"
+        autocomplete="new-password"
+        formControlName="password"
+        [invalid]="passwordControl.invalid && passwordControl.touched"
+        [errorMessage]="
+          passwordControl.hasError('required')
+            ? 'Password is required'
+            : passwordControl.hasError('minlength')
+              ? 'Password must be at least 8 characters'
+              : ''
+        "
+      />
+
+      <!-- Confirm Password -->
+      <app-base-input
+        label="Confirm Password"
+        [type]="showConfirmPassword() ? 'text' : 'password'"
+        placeholder="Confirm your password"
+        formControlName="confirmPassword"
+        [invalid]="
+    confirmPasswordControl.invalid && confirmPasswordControl.touched ||
+    (registerForm.hasError('passwordMismatch') && confirmPasswordControl.touched)
+  "
+        [errorMessage]="
+    confirmPasswordControl.hasError('required')
+      ? 'Please confirm your password'
+      : registerForm.hasError('passwordMismatch')
+        ? 'Passwords do not match'
+        : ''
+  "
+      />
+
+      <!-- Submit -->
+      <app-base-button
+        type="submit"
+        variant="primary"
+        size="lg"
+        [fullWidth]="true"
+        [loading]="isLoading()"
+      >
+        Create account
+      </app-base-button>
+    </form>
+  </div>
+
+  <!-- Login Link -->
+  <p class="text-center text-sm text-slate-500 mt-6">
+    Already have an account?
+    <a
+      routerLink="/login"
+      class="font-semibold text-indigo-600 hover:text-indigo-700"
+    >
+      Sign in
+    </a>
+  </p>
+</div>

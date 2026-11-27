@@ -1,0 +1,19 @@
+
+<div
+  [class]="avatarClasses"
+  role="img"
+  [attr.aria-label]="alt() + ': ' + name()"
+>
+  @if (imageSrc(); as image) {
+    <img
+      [src]="image"
+      [alt]="alt()"
+      class="h-full w-full object-cover"
+      (error)="onImageError()"
+    />
+  } @else {
+    <span aria-hidden="true">
+      {{ initials() }}
+    </span>
+  }
+</div>

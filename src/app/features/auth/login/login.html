@@ -1,0 +1,123 @@
+
+<div class="w-full">
+  <!-- Heading -->
+  <div class="mb-8 text-center">
+    <h1 class="text-3xl font-bold tracking-tight text-slate-900">
+      Welcome back
+    </h1>
+
+    <p class="mt-2 text-sm text-slate-500">
+      Enter your credentials to access your account
+    </p>
+  </div>
+
+  <!-- Login Card -->
+  <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+
+    <!-- Google Login -->
+    @if (googleEnabled) {
+      <div class="my-5 flex items-center gap-3">
+        <span class="h-px flex-1 bg-slate-200"></span>
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">atau</span>
+        <span class="h-px flex-1 bg-slate-200"></span>
+      </div>
+
+      <app-google-button (credential)="onGoogleCredential($event)" />
+    }
+
+    <!-- Divider -->
+    <div class="my-6 flex items-center gap-4">
+      <div class="h-px flex-1 bg-slate-200"></div>
+      <span class="text-xs text-slate-400">OR CONTINUE WITH EMAIL</span>
+      <div class="h-px flex-1 bg-slate-200"></div>
+    </div>
+
+    @if (errorMessage()) {
+      <div
+        class="mb-5 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-3.5 text-sm text-red-700"
+        role="alert"
+      >
+        <svg
+          class="mt-0.5 h-5 w-5 shrink-0"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm0-11a1 1 0 0 1 1 1v3a1 1 0 1 1-2 0V8a1 1 0 0 1 1-1Zm0 7a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"
+            clip-rule="evenodd"
+          />
+        </svg>
+
+        <p>{{ errorMessage() }}</p>
+      </div>
+    }
+
+    <!-- Form -->
+    <form
+      [formGroup]="loginForm"
+      (ngSubmit)="onSubmit()"
+      class="space-y-5"
+    >
+      <!-- Email -->
+      <app-base-input
+        label="Email address"
+        type="email"
+        placeholder="name@example.com"
+        autocomplete="email"
+        formControlName="email"
+        [invalid]="emailControl.invalid && emailControl.touched"
+        [errorMessage]="
+          emailControl.hasError('required')
+            ? 'Email is required'
+            : emailControl.hasError('email')
+              ? 'Please enter a valid email address'
+              : ''
+        "
+      />
+
+      <!-- Password -->
+      <app-base-input
+        label="Password"
+        type="password"
+        placeholder="Enter your password"
+        autocomplete="current-password"
+        formControlName="password"
+      />
+
+      <!-- Forgot Password -->
+      <div class="flex justify-end -mt-2">
+        <a
+          href="#"
+          (click)="$event.preventDefault()"
+          class="text-sm font-medium text-indigo-600 hover:text-indigo-700"
+        >
+          Forgot password?
+        </a>
+      </div>
+
+      <!-- Submit -->
+      <app-base-button
+        type="submit"
+        variant="primary"
+        size="lg"
+        [fullWidth]="true"
+        [loading]="isLoading()"
+      >
+        Sign in
+      </app-base-button>
+    </form>
+  </div>
+
+  <!-- Register Link -->
+  <p class="mt-6 text-center text-sm text-slate-500">
+    Don't have an account?
+    <a
+      routerLink="/register"
+      class="font-semibold text-indigo-600 hover:text-indigo-700"
+    >
+      Create an account
+    </a>
+  </p>
+</div>

@@ -1,0 +1,126 @@
+
+<div class="w-full space-y-5 p-1">
+
+  <!-- Header -->
+  <div>
+    <h2 class="text-xl font-bold text-app-text">
+      Invite Member
+    </h2>
+
+    <p class="mt-1 text-sm text-app-muted">
+      Search and invite people to collaborate on this project.
+    </p>
+  </div>
+
+  <!-- Search -->
+  <mat-form-field appearance="outline" class="w-full">
+    <mat-label>Name or email</mat-label>
+
+    <input
+      matInput
+      [formControl]="searchControl"
+      [matAutocomplete]="auto"
+      placeholder="Search people..."
+    />
+
+    <mat-autocomplete
+      #auto="matAutocomplete"
+      [displayWith]="displayUser"
+      (optionSelected)="selectUser($event)"
+    >
+      @for (user of users(); track user.id) {
+        <mat-option [value]="user">
+          <div class="flex flex-col py-1">
+            <span class="font-medium text-app-text">
+              {{ user.name }}
+            </span>
+
+            <span class="text-xs text-app-muted">
+              {{ user.email }}
+            </span>
+          </div>
+        </mat-option>
+      }
+
+      @if (
+        !isSearching() &&
+        users().length === 0 &&
+        searchControl.value &&
+        typeof searchControl.value === 'string' &&
+        searchControl.value.trim().length >= 2 &&
+        !errorMessage()
+        ) {
+        <mat-option disabled>
+          No users found.
+        </mat-option>
+      }
+    </mat-autocomplete>
+
+    @if (isSearching()) {
+      <mat-spinner matSuffix diameter="18"></mat-spinner>
+    }
+  </mat-form-field>
+
+  <p class="-mt-4 text-xs text-app-muted">
+    Type at least 2 characters to search.
+  </p>
+
+  <!-- Selected User -->
+  @if (selectedUser(); as user) {
+    <div class="rounded-xl border border-primary/20 bg-primary/5 p-3">
+      <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-app-muted">
+        Selected member
+      </p>
+
+      <div class="flex items-center gap-3">
+        <div class="flex size-10 items-center justify-center rounded-full bg-primary/10 font-bold text-primary">
+          {{ user.name.charAt(0).toUpperCase() }}
+        </div>
+
+        <div class="min-w-0">
+          <p class="font-semibold text-app-text">
+            {{ user.name }}
+          </p>
+
+          <p class="truncate text-xs text-app-muted">
+            {{ user.email }}
+          </p>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Error -->
+  @if (errorMessage()) {
+    <p class="text-sm text-red-600">
+      {{ errorMessage() }}
+    </p>
+  }
+
+  <!-- Actions -->
+  <div class="flex justify-end gap-3 border-t border-app-border pt-4">
+    <button
+      mat-button
+      type="button"
+      (click)="close()"
+      [disabled]="isSubmitting()"
+    >
+      Cancel
+    </button>
+
+    <button
+      mat-flat-button
+      type="button"
+      (click)="invite()"
+      [disabled]="!selectedUser() || isSubmitting()"
+      class="!rounded-xl"
+    >
+      @if (isSubmitting()) {
+        <mat-spinner diameter="18"></mat-spinner>
+      } @else {
+        Invite Member
+      }
+    </button>
+  </div>
+
+</div>
