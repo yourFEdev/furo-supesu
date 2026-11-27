@@ -8,6 +8,7 @@ import {
   ProjectDetailResponse,
   ProjectListResponse,
   ProjectRequest,
+  UpdateProjectRequest,
 } from '../models/project.model';
 
 @Injectable({
@@ -36,7 +37,7 @@ export class ProjectService {
       .pipe(map((response) => response.data));
   }
 
-  updateProject(id: string, payload: ProjectRequest): Observable<Project> {
+  updateProject(id: string, payload: UpdateProjectRequest): Observable<Project> {
     return this.http
       .put<ProjectDetailResponse>(`${this.apiUrl}/${id}`, payload)
       .pipe(map((response) => response.data));

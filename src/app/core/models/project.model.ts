@@ -38,3 +38,5 @@ export interface ProjectRequest {
   status: ProjectStatus;
 }
 
+
+export type UpdateProjectRequest = Partial<ProjectRequest>;
