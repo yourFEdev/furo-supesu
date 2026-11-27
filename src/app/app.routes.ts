@@ -50,12 +50,6 @@ export const routes: Routes = [
         path: 'tasks',
         loadChildren: () => import('./features/task/task.route').then((m) => m.TASK_ROUTES),
       },
-      {
-        path: 'kanban',
-        loadChildren: () => import('./features/kanban/kanban.routes').then((m) => m.KANBAN_ROUTES),
-      },
-
-
     ],
   },
 
