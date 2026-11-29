@@ -31,9 +31,7 @@ export class AuthService {
   readonly token = this.tokenStorage.token;
 
   readonly isAuthenticated = computed(() => !!this.userState());
-  readonly isInitializing = this.initializedState.asReadonly();
 
-  // Login
   login(payload: LoginRequest): Observable<User> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/login`, payload).pipe(
       mergeMap((response) => {
@@ -48,7 +46,6 @@ export class AuthService {
     );
   }
 
-  // Login with Google
   loginWithGoogle(payload: GoogleLoginRequest): Observable<User> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/google`, payload).pipe(
       mergeMap((response) => {
@@ -63,7 +60,6 @@ export class AuthService {
     );
   }
 
-  // Register
   register(payload: RegisterRequest): Observable<User> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/register`, payload).pipe(
       mergeMap((response) => {
@@ -78,7 +74,6 @@ export class AuthService {
     );
   }
 
-  // Get current logged-in user
   getCurrentUser(): Observable<User> {
     return this.http.get<MeResponse>(`${this.apiUrl}/me`).pipe(
       map((response) => {
@@ -93,7 +88,6 @@ export class AuthService {
     );
   }
 
-  // Restore session after browser refresh
   initializeSession(): Observable<User | null> {
     if (this.initializedState()) {
       return of(this.userState());
@@ -124,7 +118,6 @@ export class AuthService {
     );
   }
 
-  // Logout
   logout(): Observable<void> {
     return this.http.post<void>(`${this.apiUrl}/logout`, {}).pipe(
       catchError(() => of(undefined)),
@@ -132,7 +125,6 @@ export class AuthService {
     );
   }
 
-  // Save user and token
   private setSession(response: AuthResponse): void {
     this.tokenStorage.setToken(response.data.accessToken);
     this.userState.set(response.data.user);
@@ -145,7 +137,6 @@ export class AuthService {
     });
   }
 
-  // Clear authentication state
   clearSession(): void {
     this.tokenStorage.clearToken();
     this.userState.set(null);

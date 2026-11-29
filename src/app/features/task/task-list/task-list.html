@@ -1,6 +1,4 @@
-
 <div class="space-y-6">
-  <!-- Header -->
   <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
     <div>
       <h1 class="text-2xl font-bold text-app-text">My Tasks</h1>
@@ -8,7 +6,6 @@
         Manage and track your tasks across projects.
       </p>
     </div>
-
     <a
       routerLink="/tasks/new"
       class="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:opacity-90"
@@ -16,8 +13,6 @@
       + New Task
     </a>
   </div>
-
-  <!-- Filters -->
   <div class="grid gap-3 rounded-xl border border-app-border bg-app-surface p-4 sm:grid-cols-3">
     <input
       type="text"
@@ -49,8 +44,6 @@
       }
     </select>
   </div>
-
-  <!-- Loading -->
   @if (isLoading()) {
     <div class="space-y-3">
       @for (item of [1, 2, 3]; track item) {
@@ -61,8 +54,6 @@
       }
     </div>
   }
-
-  <!-- Error -->
   @else if (errorMessage()) {
     <div class="rounded-xl border border-red-200 bg-red-50 p-5">
       <p class="text-sm font-medium text-red-700">{{ errorMessage() }}</p>
@@ -75,8 +66,6 @@
       </button>
     </div>
   }
-
-  <!-- Empty -->
   @else if (tasks().length === 0) {
     <div class="rounded-xl border border-app-border bg-app-surface px-6 py-16 text-center">
       <div class="mx-auto flex size-14 items-center justify-center rounded-full bg-app-bg text-2xl">
@@ -95,7 +84,6 @@
     </div>
   }
 
-  <!-- Task List -->
   @else {
     @if (filteredTasks().length === 0) {
       <div class="rounded-xl border border-app-border bg-app-surface p-10 text-center">
@@ -147,7 +135,6 @@
     }
   }
 
-  <!-- Pagination -->
   @if (!isLoading() && !errorMessage() && totalTasks() > 0) {
     <div class="flex flex-col gap-3 border-t border-app-border pt-4 sm:flex-row sm:items-center sm:justify-between">
       <p class="text-sm text-app-muted">

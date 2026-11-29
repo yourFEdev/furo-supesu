@@ -41,7 +41,6 @@ export interface TaskRequest {
   position?: number;
 }
 
-// Dipakai saat update: parsial, dan projectId tidak boleh dikirim
 export type UpdateTaskRequest = Partial<Omit<TaskRequest, 'projectId'>>;
 
 export interface TaskPagination {

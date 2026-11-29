@@ -1,6 +1,4 @@
 <div class="space-y-5">
-
-  <!-- Board Header -->
   <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
     <div>
       <h2 class="text-lg font-bold text-app-text">
@@ -48,7 +46,6 @@
     </div>
   </div>
 
-  <!-- Loading -->
   @if (isLoading()) {
     <div class="grid gap-4 md:grid-cols-3">
       @for (column of [1, 2, 3]; track column) {
@@ -63,7 +60,6 @@
     </div>
   }
 
-  <!-- Error -->
   @else if (errorMessage()) {
     <div class="rounded-xl border border-red-200 bg-red-50 p-5">
       <p class="text-sm font-medium text-red-700">
@@ -80,14 +76,12 @@
     </div>
   }
 
-  <!-- Board -->
   @else {
     <div class="grid items-start gap-4 md:grid-cols-3">
 
       @for (column of columns; track column.id) {
         <section class="min-w-0 rounded-2xl border border-app-border bg-app-surface/70 p-3">
 
-          <!-- Column Header -->
           <div class="mb-4 flex items-center justify-between px-1">
             <div class="flex items-center gap-2">
               <span
@@ -106,7 +100,6 @@
               </span>
             </div>
 
-            <!-- Quick add: status ikut kolom -->
             <a
               [routerLink]="['/tasks/new']"
               [queryParams]="{ projectId: projectId(), status: column.id }"
@@ -119,7 +112,6 @@
             </a>
           </div>
 
-          <!-- Drop List -->
           <div
             cdkDropList
             [id]="column.id"
@@ -137,13 +129,11 @@
                 class="group cursor-grab rounded-xl border border-app-border bg-app-surface p-4 shadow-sm hover:border-primary/40 hover:shadow-md active:cursor-grabbing"
               >
 
-                <!-- Drag Placeholder -->
                 <div
                   *cdkDragPlaceholder
                   class="min-h-32 rounded-xl border-2 border-dashed border-primary/40 bg-primary/5"
                 ></div>
 
-                <!-- Card Top -->
                 <div class="mb-3 flex items-center justify-between">
                   <span
                     class="rounded-md px-2 py-1 text-[10px] font-bold uppercase tracking-wide"
@@ -167,23 +157,15 @@
                     </svg>
                   </span>
                 </div>
-
-                <!-- Title -->
                 <h4 class="text-sm font-semibold leading-5 text-app-text">
                   {{ task.title }}
                 </h4>
-
-                <!-- Description -->
                 @if (task.description) {
                   <p class="mt-2 line-clamp-2 text-xs leading-5 text-app-muted">
                     {{ task.description }}
                   </p>
                 }
-
-                <!-- Card Footer -->
                 <div class="mt-4 flex items-center justify-between border-t border-app-border pt-3">
-
-                  <!-- Assignee -->
                   @if (task.assignee; as assignee) {
                     <div class="flex min-w-0 items-center gap-2">
                       <div class="flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/10 text-[10px] font-bold text-primary">
@@ -207,8 +189,6 @@
                       Unassigned
                     </span>
                   }
-
-                  <!-- Due Date -->
                   <span class="shrink-0 text-[11px] text-app-muted">
                     {{ formatDate(task.dueDate) }}
                   </span>

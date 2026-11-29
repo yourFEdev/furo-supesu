@@ -3,13 +3,9 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { Observable, finalize, timeout } from 'rxjs';
-
-import { BaseInputComponent } from '../../../shared/components/base-input.component/base-input.component';
-import { BaseButtonComponent } from '../../../shared/components/base-button.ts/base-button.component';
 import { GoogleButtonComponent } from '../../../shared/components/google-button.component/google-button.component';
 import { AuthService } from '../../../core/services/auth.service';
 import { User } from '../../../core/models/auth.model';
-import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-login',
@@ -18,8 +14,6 @@ import { environment } from '../../../../environments/environment';
     ReactiveFormsModule,
     RouterLink,
     MatSnackBarModule,
-    BaseInputComponent,
-    BaseButtonComponent,
     GoogleButtonComponent,
   ],
   templateUrl: './login.html',

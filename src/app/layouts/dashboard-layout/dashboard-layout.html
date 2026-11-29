@@ -1,6 +1,5 @@
 <div class="min-h-screen bg-slate-100/70 p-3 sm:p-4">
 
-  <!-- Mobile Overlay: klik di mana saja untuk menutup sidebar -->
   @if (isMobileMenuOpen) {
     <div
       class="fixed inset-0 z-40 bg-black/40 lg:hidden"
@@ -8,14 +7,12 @@
     ></div>
   }
 
-  <!-- Sidebar -->
   <aside
     class="sidebar-layout fixed bottom-3 left-3 top-3 z-50 flex w-[280px] flex-col overflow-hidden rounded-[28px] border border-slate-200/80 bg-white shadow-xl transition-transform duration-300 ease-in-out"
     [class.mobile-sidebar-open]="isMobileMenuOpen"
     [class.desktop-sidebar-hidden]="!isDesktopSidebarOpen"
   >
 
-    <!-- Brand -->
     <div class="flex h-24 shrink-0 items-center gap-3 border-b border-slate-100 px-6">
       <div class="flex size-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
         <svg
@@ -38,23 +35,15 @@
 
       <div class="min-w-0">
         <h1 class="text-xl font-bold tracking-tight text-slate-900">
-          Flowspace
+          FuroSupesu
         </h1>
         <p class="mt-0.5 text-sm text-slate-500">
-          Project Management
+          フロースペース
         </p>
       </div>
     </div>
-
-    <!-- Navigation -->
     <nav class="flex-1 space-y-7 overflow-y-auto px-4 py-6">
-
-      <!-- Workspace -->
       <div>
-        <p class="mb-3 px-3 text-xs font-bold uppercase tracking-[0.12em] text-slate-400">
-          Workspace
-        </p>
-
         <div class="space-y-1">
           @for (item of menuItems; track item.route) {
             <a
@@ -64,12 +53,9 @@
               (click)="closeMobileMenu()"
               class="group relative flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-slate-600 transition-all duration-200 hover:bg-slate-50 hover:text-slate-900"
             >
-              <!-- Active Indicator -->
               <span
                 class="absolute bottom-2 left-0 top-2 hidden w-1 rounded-r-full bg-indigo-500 group-[.router-link-active]:block"
               ></span>
-
-              <!-- Icon -->
               <span class="flex size-6 shrink-0 items-center justify-center text-lg">
                 @switch (item.route) {
                   @case ('/dashboard') {
@@ -99,17 +85,12 @@
                   }
                 }
               </span>
-
               <span>{{ item.label }}</span>
             </a>
           }
         </div>
       </div>
-
-
     </nav>
-
-    <!-- Sidebar Footer -->
     <div class="shrink-0 border-t border-slate-100 p-4">
       <button
         type="button"
@@ -131,22 +112,15 @@
           <path d="M15 12H3" />
           <path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6" />
         </svg>
-
         Logout
       </button>
     </div>
   </aside>
-
-  <!-- Main Area -->
   <div
     class="main-layout"
     [class.main-expanded]="!isDesktopSidebarOpen"
   >
-
-    <!-- Topbar -->
     <header class="sticky top-3 z-30 flex h-[72px] items-center justify-between rounded-[24px] border border-slate-200/80 bg-white/90 px-4 shadow-sm backdrop-blur-xl sm:top-4 sm:px-6">
-
-      <!-- Left -->
       <div class="flex items-center gap-3">
         <button
           type="button"
@@ -158,16 +132,8 @@
             <path d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
-
-        <span class="hidden text-sm font-semibold text-slate-700 sm:block">
-          Workspace
-        </span>
       </div>
-
-      <!-- Right -->
       <div class="flex items-center gap-3 sm:gap-5">
-
-        <!-- Theme Toggle -->
         <button
           type="button"
           class="rounded-full p-2.5 text-slate-600 transition hover:bg-slate-100"
@@ -177,8 +143,6 @@
             <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>
           </svg>
         </button>
-
-        <!-- Profile -->
         <div class="flex items-center gap-3 border-l border-slate-200 pl-3 sm:pl-5">
           @if (user()?.avatar) {
             <img
@@ -193,7 +157,6 @@
               {{ userInitials() }}
             </div>
           }
-
           <div class="hidden sm:block">
             <p class="text-sm font-bold text-slate-800">
               {{ userName() }}
@@ -203,11 +166,8 @@
             </p>
           </div>
         </div>
-
       </div>
     </header>
-
-    <!-- Page Content -->
     <main class="py-6 sm:py-7">
       <router-outlet />
     </main>

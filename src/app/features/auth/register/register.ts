@@ -11,11 +11,8 @@ import { Router, RouterLink } from '@angular/router';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { finalize, timeout } from 'rxjs';
 
-import { BaseInputComponent } from '../../../shared/components/base-input.component/base-input.component';
-import { BaseButtonComponent } from '../../../shared/components/base-button.ts/base-button.component';
 import { AuthService } from '../../../core/services/auth.service';
 
-// Custom validator untuk mencocokkan password
 function passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
   const password = control.get('password')?.value;
   const confirmPassword = control.get('confirmPassword')?.value;
@@ -34,8 +31,6 @@ function passwordMatchValidator(control: AbstractControl): ValidationErrors | nu
     ReactiveFormsModule,
     RouterLink,
     MatSnackBarModule,
-    BaseInputComponent,
-    BaseButtonComponent,
   ],
   templateUrl: './register.html',
 })
@@ -98,7 +93,7 @@ export class RegisterComponent {
       )
       .subscribe({
         next: () => {
-          this.snackBar.open('Your Flowspace account has been created!', 'Close', {
+          this.snackBar.open('Your account has been created!', 'Close', {
             duration: 3000,
             horizontalPosition: 'end',
             verticalPosition: 'bottom',

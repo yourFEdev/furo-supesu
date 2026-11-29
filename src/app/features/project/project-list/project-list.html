@@ -1,6 +1,5 @@
 
 <div class="space-y-6">
-  <!-- Header -->
   <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
     <div>
       <h1 class="text-2xl font-bold text-app-text">Projects</h1>
@@ -8,7 +7,6 @@
         Manage and organize all your projects in one place.
       </p>
     </div>
-
     <a
       routerLink="/projects/new"
       class="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
@@ -16,8 +14,6 @@
       + New Project
     </a>
   </div>
-
-  <!-- Search and Filter -->
   <div class="flex flex-col gap-3 rounded-xl border border-app-border bg-app-surface p-4 sm:flex-row">
     <input
       type="text"
@@ -41,8 +37,6 @@
       }
     </select>
   </div>
-
-  <!-- Loading -->
   @if (isLoading()) {
     <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
       @for (item of [1, 2, 3, 4, 5, 6]; track item) {
@@ -56,8 +50,6 @@
       }
     </div>
   }
-
-  <!-- Error -->
   @else if (errorMessage()) {
     <div class="rounded-xl border border-red-200 bg-red-50 p-5">
       <p class="font-medium text-red-700">{{ errorMessage() }}</p>
@@ -71,8 +63,6 @@
       </button>
     </div>
   }
-
-  <!-- Empty -->
   @else if (projects().length === 0) {
     <div class="rounded-xl border border-app-border bg-app-surface px-6 py-16 text-center">
       <div class="mx-auto flex size-14 items-center justify-center rounded-full bg-app-bg text-2xl">
@@ -96,7 +86,6 @@
     </div>
   }
 
-  <!-- Project Cards -->
   @else {
     @if (filteredProjects().length === 0) {
       <div class="rounded-xl border border-app-border bg-app-surface p-10 text-center">
@@ -111,7 +100,6 @@
           <article
             class="group flex flex-col rounded-xl border border-app-border bg-app-surface p-5 transition duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md"
           >
-            <!-- Project Header -->
             <div class="flex items-start justify-between gap-3">
               <a
                 [routerLink]="['/projects', project.id]"
@@ -130,8 +118,6 @@
                 {{ project.status | titlecase }}
               </span>
             </div>
-
-            <!-- Progress -->
             <div class="mt-6">
               <div class="mb-2 flex items-center justify-between">
                 <span class="text-sm font-medium text-app-text">
@@ -173,8 +159,6 @@
                 }
               </div>
             </div>
-
-            <!-- Footer -->
             <div class="mt-5 flex items-center justify-between border-t border-app-border pt-4">
               <div>
                 <p class="text-xs text-app-muted">Created</p>
@@ -204,8 +188,6 @@
       </div>
     }
   }
-
-  <!-- Pagination -->
   @if (!isLoading() && !errorMessage() && totalProjects() > 0) {
     <div class="flex flex-col gap-3 border-t border-app-border pt-4 sm:flex-row sm:items-center sm:justify-between">
       <p class="text-sm text-app-muted">

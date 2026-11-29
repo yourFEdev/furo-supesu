@@ -38,8 +38,6 @@ export class TaskService {
       .post<TaskDetailResponse>(this.apiUrl, payload)
       .pipe(map((response) => response.data));
   }
-
-  // Body dikirim apa adanya: jangan tambahkan projectId di sini
   updateTask(id: string, payload: UpdateTaskRequest): Observable<Task> {
     return this.http
       .patch<TaskDetailResponse>(`${this.apiUrl}/${id}`, payload)
